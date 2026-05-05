@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apollo Dental Clinic – Patna | Premium Dental Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC7E;
+    --gold-pale: #F5EDD6;
+    --navy: #0B1F3A;
+    --navy-mid: #142D54;
+    --white: #FAFAF8;
+    --off-white: #F2EDE4;
+    --slate: #6B7A8D;
+    --text: #1A1A2E;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(11,31,58,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: padding 0.4s ease;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 38px; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 40%, rgba(20,45,84,0.8) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(135deg, #0B1F3A 0%, #0F2847 40%, #142D54 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    top: 50%; right: 5%;
+    transform: translateY(-50%);
+    animation: pulseOrb 6s ease-in-out infinite;
+  }
+  @keyframes pulseOrb {
+    0%, 100% { opacity: 0.5; transform: translateY(-50%) scale(1); }
+    50% { opacity: 1; transform: translateY(-50%) scale(1.05); }
+  }
+  .hero-ring {
+    position: absolute;
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 50%;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: rotateRing 30s linear infinite;
+  }
+  .hero-ring:nth-child(1) { width: 420px; height: 420px; animation-duration: 30s; }
+  .hero-ring:nth-child(2) { width: 560px; height: 560px; animation-duration: 45s; animation-direction: reverse; }
+  .hero-ring:nth-child(3) { width: 700px; height: 700px; animation-duration: 60s; }
+  @keyframes rotateRing {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 140px 60px 80px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 36px; height: 1px; background: var(--gold);
+  }
+  .hero-h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    max-width: 680px;
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.04em;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 52px;
+    opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 16px 40px;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    display: inline-block;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%); transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-ghost {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold-light); }
+  .btn-ghost svg { transition: transform 0.3s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+  .hero-stats {
+    display: flex; gap: 60px;
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    opacity: 0; animation: fadeUp 0.9s 1s forwards;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 120px 60px; max-width: 1200px; margin: 0 auto; }
+  .section-full { max-width: none; padding-left: 0; padding-right: 0; }
+  .eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--slate);
+    font-weight: 300;
+    max-width: 540px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--off-white);
+    max-width: none;
+    padding: 120px 0;
+  }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(145deg, var(--navy-mid) 0%, var(--navy) 100%);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 30%, rgba(201,168,76,0.15) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .clinic-icon {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.15;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--gold);
+    color: var(--navy);
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: var(--serif);
+  }
+  .about-badge-num {
+    font-size: 2.6rem; font-weight: 300; line-height: 1;
+  }
+  .about-badge-txt {
+    font-size: 0.6rem; letter-spacing: 0.12em;
+    text-transform: uppercase; text-align: center;
+    line-height: 1.4; margin-top: 4px;
+  }
+  .about-pillars {
+    display: flex; flex-direction: column; gap: 28px;
+    margin-top: 48px;
+  }
+  .pillar {
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .pillar-icon {
+    width: 46px; height: 46px; flex-shrink: 0;
+    background: var(--gold-pale);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .pillar-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .pillar-desc {
+    font-size: 0.85rem; line-height: 1.7; color: var(--slate);
+    font-weight: 300;
+  }
+
+  /* ── TREATMENTS ── */
+  #treatments { background: var(--white); }
+  .treatments-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .treatments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: rgba(201,168,76,0.15);
+  }
+  .treatment-card {
+    background: var(--white);
+    padding: 52px 48px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+  .treatment-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .treatment-card:hover { background: var(--navy); }
+  .treatment-card:hover .tc-num,
+  .treatment-card:hover .tc-title,
+  .treatment-card:hover .tc-body { color: rgba(255,255,255,0.85); }
+  .treatment-card:hover .tc-title { color: var(--gold-light); }
+  .treatment-card:hover .tc-icon { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.4); }
+  .treatment-card:hover::after { transform: scaleX(1); }
+  .tc-num {
+    font-family: var(--serif);
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 28px;
+    transition: color 0.4s;
+  }
+  .tc-icon {
+    width: 56px; height: 56px;
+    background: var(--gold-pale);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+    transition: all 0.4s;
+  }
+  .tc-title {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 14px;
+    transition: color 0.4s;
+  }
+  .tc-body {
+    font-size: 0.85rem; line-height: 1.75;
+    color: var(--slate); font-weight: 300;
+    transition: color 0.4s;
+  }
+  .tc-arrow {
+    margin-top: 32px;
+    font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+  .treatment-card:hover .tc-arrow { gap: 14px; }
+
+  /* ── DOCTOR ── */
+  #doctor {
+    background: var(--navy);
+    max-width: none;
+    padding: 120px 0;
+  }
+  .doctor-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 60px;
+    display: grid; grid-template-columns: 420px 1fr;
+    gap: 100px; align-items: start;
+  }
+  .doctor-portrait {
+    position: relative;
+  }
+  .portrait-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, rgba(201,168,76,0.12) 0%, rgba(20,45,84,0.8) 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .portrait-frame::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.1) 0%, transparent 60%);
+  }
+  .doctor-avatar {
+    font-size: 8rem;
+    opacity: 0.6;
+  }
+  .portrait-accent {
+    position: absolute;
+    top: 20px; right: -12px;
+    width: 3px; height: 80px;
+    background: var(--gold);
+  }
+  .portrait-accent::after {
+    content: ''; position: absolute;
+    top: 90px; left: 0;
+    width: 1px; height: 200px;
+    background: rgba(201,168,76,0.3);
+  }
+  .doctor-info { padding-top: 10px; }
+  .doctor-eyebrow { color: var(--gold); }
+  .doctor-eyebrow::before { background: var(--gold); }
+  .doctor-name {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+  .doctor-title {
+    font-size: 0.85rem; font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    margin-bottom: 36px;
+  }
+  .doctor-bio {
+    font-size: 0.95rem; line-height: 1.9;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    border-left: 2px solid rgba(201,168,76,0.4);
+    padding-left: 24px;
+    margin-bottom: 48px;
+  }
+  .creds-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .cred {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 3px;
+    padding: 20px 22px;
+  }
+  .cred-icon { font-size: 1.3rem; margin-bottom: 8px; }
+  .cred-title {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .cred-detail {
+    font-size: 0.82rem; line-height: 1.5;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  /* ── JOURNEY ── */
+  #journey { background: var(--white); }
+  .journey-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 72px;
+    position: relative;
+  }
+  .journey-steps::before {
+    content: ''; position: absolute;
+    top: 48px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold), var(--gold), transparent);
+    opacity: 0.3;
+  }
+  .step {
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+  }
+  .step-num {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 32px;
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold);
+    background: var(--white);
+    position: relative; z-index: 1;
+    transition: all 0.4s;
+  }
+  .step:hover .step-num {
+    background: var(--gold);
+    color: var(--navy);
+    box-shadow: 0 0 0 8px rgba(201,168,76,0.1);
+  }
+  .step-icon {
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+  }
+  .step-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 0.82rem; line-height: 1.75;
+    color: var(--slate); font-weight: 300;
+  }
+  .step-badge {
+    display: inline-block;
+    background: var(--gold-pale);
+    color: var(--gold);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 16px;
+  }
+
+  /* ── TRUST ── */
+  #trust {
+    background: var(--off-white);
+    max-width: none;
+    padding: 120px 0;
+  }
+  .trust-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 60px;
+  }
+  .trust-header { margin-bottom: 64px; }
+  .gallery-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .gallery-card {
+    background: var(--white);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .gallery-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(11,31,58,0.12);
+  }
+  .gallery-visual {
+    aspect-ratio: 4/3;
+    background: linear-gradient(145deg, var(--navy-mid) 0%, var(--navy) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 70%);
+  }
+  .ba-label {
+    position: absolute;
+    bottom: 12px; left: 12px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .gallery-info { padding: 22px 24px; }
+  .gallery-treatment {
+    font-size: 0.68rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .gallery-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .gallery-detail {
+    font-size: 0.8rem; color: var(--slate);
+    font-weight: 300;
+  }
+  .testimonials-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .testimonial {
+    background: var(--white);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 3px;
+    padding: 36px 32px;
+    position: relative;
+  }
+  .testimonial::before {
+    content: '"';
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.2;
+    position: absolute;
+    top: 10px; left: 24px;
+    line-height: 1;
+  }
+  .test-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 18px; letter-spacing: 3px; }
+  .test-text {
+    font-size: 0.88rem; line-height: 1.8;
+    color: var(--slate); font-weight: 300;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .test-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .test-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .test-name {
+    font-size: 0.85rem; font-weight: 500; color: var(--navy);
+  }
+  .test-meta {
+    font-size: 0.72rem; color: var(--slate); margin-top: 2px;
+  }
+
+  /* ── CTA STRIP ── */
+  #cta {
+    background: var(--gold);
+    max-width: none;
+    padding: 0;
+  }
+  .cta-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 80px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px;
+  }
+  .cta-text { flex: 1; }
+  .cta-h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .cta-sub {
+    font-size: 0.9rem; color: rgba(11,31,58,0.65);
+    font-weight: 300;
+  }
+  .btn-dark {
+    background: var(--navy);
+    color: var(--gold-light);
+    padding: 18px 44px;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    white-space: nowrap;
+    display: inline-block;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .btn-dark:hover {
+    background: #0d2448;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(11,31,58,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 80px 60px 40px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 40px;
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 0.8rem; line-height: 1.7;
+    color: rgba(255,255,255,0.35);
+    font-weight: 300;
+    max-width: 260px;
+  }
+  .footer-col-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 22px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-size: 0.75rem; color: rgba(255,255,255,0.2);
+    letter-spacing: 0.06em;
+  }
+  .footer-gold-line {
+    width: 60px; height: 1px; background: rgba(201,168,76,0.4);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 28px; }
+    .nav-links { display: none; }
+    section { padding: 80px 28px; }
+    .about-inner, .doctor-inner { grid-template-columns: 1fr; gap: 50px; padding: 0 28px; }
+    .treatments-grid, .gallery-row, .testimonials-row { grid-template-columns: 1fr; }
+    .journey-steps { grid-template-columns: 1fr 1fr; }
+    .journey-steps::before { display: none; }
+    .cta-inner { flex-direction: column; align-items: flex-start; }
+    .hero-content { padding: 130px 28px 60px; }
+    .hero-stats { flex-wrap: wrap; gap: 30px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .creds-grid { grid-template-columns: 1fr; }
+    .treatments-header { flex-direction: column; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>Apollo</span> Dental</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#treatments">Treatments</a></li>
+    <li><a href="#doctor">Our Doctor</a></li>
+    <li><a href="#journey">Process</a></li>
+    <li><a href="#trust">Gallery</a></li>
+    <li><a href="#cta" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="section-full" style="padding:0; max-width:none;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Patna's Premier Dental Destination</p>
+    <h1 class="hero-h1">
+      Premium Dental Care<br>
+      <em>Experience in Patna</em>
+    </h1>
+    <p class="hero-sub">Advanced Technology. Expert Care. Comfortable Experience.<br>Where world-class dentistry meets personalised attention.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary"><span>Schedule Consultation</span></a>
+      <a href="#treatments" class="btn-ghost">
+        Explore Treatments
+        <svg width="20" height="12" fill="none" viewBox="0 0 20 12">
+          <path d="M1 6h18M13 1l6 5-6 5" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div>
+        <div class="stat-num">5K+</div>
+        <div class="stat-label">Smiles Transformed</div>
+      </div>
+      <div>
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Treatments Offered</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Sterilised Equipment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-full">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img-main">
+        <div class="clinic-icon">
+          <svg width="160" height="160" fill="none" viewBox="0 0 160 160">
+            <path d="M80 20 C55 20 35 45 35 75 C35 95 45 112 60 125 C68 132 75 140 80 150 C85 140 92 132 100 125 C115 112 125 95 125 75 C125 45 105 20 80 20Z" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M80 40 C65 40 52 53 52 70 C52 82 58 92 67 100" stroke="#C9A84C" stroke-width="1" fill="none" opacity="0.4"/>
+            <circle cx="80" cy="70" r="18" stroke="#C9A84C" stroke-width="1" fill="none" opacity="0.3"/>
+            <line x1="80" y1="52" x2="80" y2="88" stroke="#C9A84C" stroke-width="1" opacity="0.4"/>
+            <line x1="62" y1="70" x2="98" y2="70" stroke="#C9A84C" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="about-badge">
+        <span class="about-badge-num">ISO</span>
+        <span class="about-badge-txt">Certified<br>Clinic</span>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <p class="eyebrow">About the Clinic</p>
+      <h2 class="section-title">Where Modern<br><em>Science Meets</em><br>Artistry</h2>
+      <p class="section-body">Apollo Dental Clinic brings the gold standard of global dentistry to the heart of Patna. Our facility is purpose-built to deliver a clinical experience that rivals any international dental centre — combining state-of-the-art technology with a deeply human approach to patient care.</p>
+
+      <div class="about-pillars">
+        <div class="pillar reveal reveal-delay-1">
+          <div class="pillar-icon">🏛️</div>
+          <div>
+            <div class="pillar-title">Modern Infrastructure</div>
+            <div class="pillar-desc">Ergonomic treatment suites, digital X-ray systems, and a warm, thoughtfully designed environment that immediately sets patients at ease.</div>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-2">
+          <div class="pillar-icon">🌐</div>
+          <div>
+            <div class="pillar-title">International Standards</div>
+            <div class="pillar-desc">Our protocols, materials, and clinical workflows align with ADA and BDA guidelines, ensuring you receive globally benchmarked care.</div>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-3">
+          <div class="pillar-icon">🛡️</div>
+          <div>
+            <div class="pillar-title">Hygiene & Safety</div>
+            <div class="pillar-desc">Autoclave sterilisation, single-use instruments where applicable, and HEPA-filtered air purification across all treatment areas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section id="treatments">
+  <div class="treatments-header reveal">
+    <div>
+      <p class="eyebrow">Advanced Treatments</p>
+      <h2 class="section-title">Precision Care for<br><em>Every Smile</em></h2>
+    </div>
+    <p class="section-body" style="max-width:320px;">Every treatment is tailored to your unique anatomy and aesthetic goals, using the latest clinical technology.</p>
+  </div>
+  <div class="treatments-grid">
+    <div class="treatment-card reveal">
+      <div class="tc-num">01</div>
+      <div class="tc-icon">✨</div>
+      <h3 class="tc-title">Smile Makeover</h3>
+      <p class="tc-body">A comprehensive, personalised transformation combining veneers, whitening, contouring, and restorative work — choreographed to create your ideal smile.</p>
+      <div class="tc-arrow">Learn more <span>→</span></div>
+    </div>
+    <div class="treatment-card reveal reveal-delay-1">
+      <div class="tc-num">02</div>
+      <div class="tc-icon">🦷</div>
+      <h3 class="tc-title">Invisible Aligners</h3>
+      <p class="tc-body">Discreet orthodontic correction with custom clear aligners. Achieve perfectly aligned teeth without the aesthetic compromise of traditional braces.</p>
+      <div class="tc-arrow">Learn more <span>→</span></div>
+    </div>
+    <div class="treatment-card reveal reveal-delay-2">
+      <div class="tc-num">03</div>
+      <div class="tc-icon">💎</div>
+      <h3 class="tc-title">Cosmetic Dentistry</h3>
+      <p class="tc-body">Porcelain veneers, composite bonding, teeth whitening, and gum contouring — each crafted with the precision of a master ceramicist for natural perfection.</p>
+      <div class="tc-arrow">Learn more <span>→</span></div>
+    </div>
+    <div class="treatment-card reveal reveal-delay-3">
+      <div class="tc-num">04</div>
+      <div class="tc-icon">📡</div>
+      <h3 class="tc-title">Digital Dental Scanning</h3>
+      <p class="tc-body">Intraoral 3D scanning eliminates messy impressions. Precise digital models enable same-day treatment planning and laboratory-quality restorations.</p>
+      <div class="tc-arrow">Learn more <span>→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section id="doctor" class="section-full" style="padding:0; max-width:none;">
+  <div class="doctor-inner">
+    <div class="doctor-portrait reveal">
+      <div class="portrait-frame">
+        <div class="portrait-accent"></div>
+        <span class="doctor-avatar">👨‍⚕️</span>
+      </div>
+    </div>
+
+    <div class="doctor-info">
+      <p class="eyebrow doctor-eyebrow" style="color:var(--gold);">Meet Your Doctor</p>
+      <h2 class="doctor-name">Dr. Rajiv Sharma<br>BDS, MDS (Prosthodontics)</h2>
+      <p class="doctor-title">Principal Dentist & Clinical Director · Apollo Dental Clinic, Patna</p>
+      <p class="doctor-bio reveal">With over a decade of dedicated clinical practice, Dr. Sharma combines precision technique with an artist's eye for aesthetics. Trained at one of India's premier dental institutes and with advanced fellowship training in cosmetic dentistry, he has earned a reputation as Patna's most sought-after smile architect.</p>
+
+      <div class="creds-grid">
+        <div class="cred reveal reveal-delay-1">
+          <div class="cred-icon">🎓</div>
+          <div class="cred-title">Education</div>
+          <div class="cred-detail">BDS – Patna Medical College<br>MDS Prosthodontics – AIIMS Delhi</div>
+        </div>
+        <div class="cred reveal reveal-delay-2">
+          <div class="cred-icon">🏆</div>
+          <div class="cred-title">Awards</div>
+          <div class="cred-detail">Bihar Dental Excellence Award 2022<br>Best Cosmetic Dentist – Bihar 2023</div>
+        </div>
+        <div class="cred reveal reveal-delay-3">
+          <div class="cred-icon">📜</div>
+          <div class="cred-title">Certifications</div>
+          <div class="cred-detail">Fellow – Indian Prosthodontic Society<br>Invisalign Certified Provider</div>
+        </div>
+        <div class="cred reveal reveal-delay-4">
+          <div class="cred-icon">⏱️</div>
+          <div class="cred-title">Experience</div>
+          <div class="cred-detail">10+ Years Clinical Practice<br>5,000+ Successful Treatments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+    <p class="eyebrow" style="justify-content:center;">Your Patient Journey</p>
+    <h2 class="section-title" style="text-align:center;">From First Visit to<br><em>Lasting Results</em></h2>
+    <p class="section-body" style="text-align:center; margin:0 auto;">A seamless, four-stage process designed to deliver exceptional outcomes with complete clarity at every step.</p>
+  </div>
+
+  <div class="journey-steps">
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">01</div>
+      <div class="step-icon">💬</div>
+      <h3 class="step-title">Consultation</h3>
+      <p class="step-desc">A thorough discussion of your dental history, aesthetic goals, and concerns. No rush — we listen before we advise.</p>
+      <span class="step-badge">30 Minutes</span>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔍</div>
+      <h3 class="step-title">Diagnosis</h3>
+      <p class="step-desc">Digital scans, X-rays, and a comprehensive clinical examination. Precise diagnosis is the foundation of excellent treatment.</p>
+      <span class="step-badge">Same Day Results</span>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num">03</div>
+      <div class="step-icon">⚙️</div>
+      <h3 class="step-title">Treatment</h3>
+      <p class="step-desc">Expert execution using premium materials and advanced technology. Every procedure is performed with clinical precision and comfort.</p>
+      <span class="step-badge">Comfort-Focused</span>
+    </div>
+    <div class="step reveal reveal-delay-4">
+      <div class="step-num">04</div>
+      <div class="step-icon">🌟</div>
+      <h3 class="step-title">Follow-Up</h3>
+      <p class="step-desc">Structured aftercare appointments ensure lasting results. Your smile is an investment we protect long after treatment ends.</p>
+      <span class="step-badge">Lifetime Care</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust" class="section-full" style="padding:0; max-width:none;">
+  <div class="trust-inner">
+    <div class="trust-header reveal">
+      <p class="eyebrow">Results & Recognition</p>
+      <h2 class="section-title">Real Patients.<br><em>Real Transformations.</em></h2>
+    </div>
+
+    <div class="gallery-row">
+      <div class="gallery-card reveal reveal-delay-1">
+        <div class="gallery-visual">
+          😁
+          <span class="ba-label">After</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-treatment">Smile Makeover</div>
+          <div class="gallery-title">Full Smile Transformation</div>
+          <div class="gallery-detail">Porcelain veneers + teeth whitening · 8 sessions</div>
+        </div>
+      </div>
+      <div class="gallery-card reveal reveal-delay-2">
+        <div class="gallery-visual">
+          🦷
+          <span class="ba-label">After</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-treatment">Invisible Aligners</div>
+          <div class="gallery-title">Crowding Correction</div>
+          <div class="gallery-detail">Clear aligner therapy · 14 months treatment</div>
+        </div>
+      </div>
+      <div class="gallery-card reveal reveal-delay-3">
+        <div class="gallery-visual">
+          💫
+          <span class="ba-label">After</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-treatment">Cosmetic Dentistry</div>
+          <div class="gallery-title">Composite Bonding</div>
+          <div class="gallery-detail">Chip restoration + gum contouring · 2 sessions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonials-row">
+      <div class="testimonial reveal reveal-delay-1">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">I had avoided dentists for years due to anxiety. Dr. Sharma and his team made me feel completely at ease. My smile makeover exceeded every expectation. Worth every rupee.</p>
+        <div class="test-author">
+          <div class="test-avatar">👩</div>
+          <div>
+            <div class="test-name">Priya Mishra</div>
+            <div class="test-meta">Smile Makeover · Patna</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-2">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">The clinic is immaculate — you can feel the international standard the moment you walk in. My invisible aligners have given me confidence I never had. Exceptional experience.</p>
+        <div class="test-author">
+          <div class="test-avatar">👨</div>
+          <div>
+            <div class="test-name">Arjun Sinha</div>
+            <div class="test-meta">Invisible Aligners · Patna</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-3">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">The digital scanning process was so precise and comfortable. No messy impressions. The crown fit perfectly on first placement. This is dentistry at a truly different level.</p>
+        <div class="test-author">
+          <div class="test-avatar">👩‍💼</div>
+          <div>
+            <div class="test-name">Sunita Verma</div>
+            <div class="test-meta">Digital Implants · Patna</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="section-full" style="padding:0; max-width:none;">
+  <div class="cta-inner">
+    <div class="cta-text reveal">
+      <h2 class="cta-h2">Your Premier Smile<br>Begins With One Conversation</h2>
+      <p class="cta-sub">Join thousands of patients who chose excellence. First consultation is complimentary.</p>
+    </div>
+    <a href="tel:+919876543210" class="btn-dark reveal reveal-delay-2">Schedule Consultation →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand"><span>Apollo</span> Dental Clinic</div>
+      <p class="footer-tagline">Patna's most trusted premium dental destination, committed to transforming smiles with international standards of care.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Treatments</div>
+      <ul class="footer-links">
+        <li><a href="#">Smile Makeover</a></li>
+        <li><a href="#">Invisible Aligners</a></li>
+        <li><a href="#">Cosmetic Dentistry</a></li>
+        <li><a href="#">Digital Scanning</a></li>
+        <li><a href="#">Implants</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Clinic</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Doctor</a></li>
+        <li><a href="#">Patient Gallery</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">📍 Patna, Bihar</a></li>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">✉️ hello@apollodental.in</a></li>
+        <li><a href="#">Mon – Sat: 9am – 7pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Apollo Dental Clinic, Patna. All rights reserved.</p>
+    <div class="footer-gold-line"></div>
+    <p class="footer-copy">Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '14px 60px';
+    } else {
+      nav.style.padding = '22px 60px';
+    }
+  });
+
+  // Smooth number count-up for hero stats
+  function animateNum(el, target, suffix = '') {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 20);
+  }
+  const statsObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateNum(document.querySelectorAll('.stat-num')[0], 10, '+');
+      animateNum(document.querySelectorAll('.stat-num')[1], 5, 'K+');
+      animateNum(document.querySelectorAll('.stat-num')[2], 20, '+');
+      statsObs.disconnect();
+    }
+  }, { threshold: 0.5 });
+  const statsSection = document.querySelector('.hero-stats');
+  if (statsSection) statsObs.observe(statsSection);
+</script>
+</body>
+</html>
